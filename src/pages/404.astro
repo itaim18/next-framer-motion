@@ -1,0 +1,64 @@
+---
+// A wrong URL is a missed goal: the rover went off its planned path and flipped.
+import Base from "../layouts/Base.astro";
+---
+
+<Base themeColor="#cbc7a7" title="404 · Itai Mizlish" shareTitle="404 · Wrong turn">
+  <main class="lost">
+    <a class="logo" href="/">Itai Mizlish</a>
+
+    <div class="scene">
+      <svg class="path" viewBox="0 0 1000 600" aria-hidden="true">
+        <circle cx="60" cy="90" r="9" />
+        <mask id="reveal" maskUnits="userSpaceOnUse"><path class="m" pathLength="1" d="M60 90 C 210 30, 340 130, 300 230 S 120 350, 250 420 S 470 440, 560 390" /></mask>
+        <path class="route" d="M60 90 C 210 30, 340 130, 300 230 S 120 350, 250 420 S 470 440, 560 390" mask="url(#reveal)" />
+      </svg>
+      <img class="rover" src="/media/rover-flipped.webp" alt="Ink drawing of the rover flipped on its roof, wheels in the air" />
+    </div>
+
+    <div class="copy">
+      <h1><mark>404</mark></h1>
+      <p class="line">Wrong turn.</p>
+      <p class="sub">8.2 of 10 goals reached. This wasn't one of them.</p>
+      <a class="btn hi" href="/">Back to the map</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .lost {
+    min-height: 100svh; max-width: 1320px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 56px) 48px;
+    display: grid; grid-template-columns: 0.85fr 1.6fr; grid-template-rows: auto 1fr; align-items: center; column-gap: 32px;
+  }
+  .logo { grid-column: 1 / -1; justify-self: start; font: 700 1.9rem/1 var(--hand); color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--ink); }
+  .copy { grid-column: 1; grid-row: 2; }
+  .scene { grid-column: 2; grid-row: 2; position: relative; aspect-ratio: 1000 / 600; }
+  h1 { font: 400 clamp(7rem, 17vw, 14rem)/0.9 var(--marker); margin: 0; letter-spacing: -0.02em; }
+  h1 mark {
+    padding: 0 0.12em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M4 11 C 40 5, 92 9, 150 4 S 194 7, 197 10 L 199 29 C 160 35, 112 30, 62 35 S 10 32, 1 31 Z' fill='%23f6e04b'/%3E%3C/svg%3E") no-repeat 0 70% / 100% 55%;
+  }
+  .line { font: 400 clamp(2rem, 4vw, 3rem)/1.1 var(--marker); margin: 8px 0 6px; }
+  .sub { font: 400 clamp(1.15rem, 1.8vw, 1.4rem)/1.4 var(--hand); color: var(--ink-2); margin: 0 0 28px; max-width: 30ch; }
+  .path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .path circle { fill: var(--pen-arrow); }
+  .path path { fill: none; stroke-linecap: round; }
+  .path .route { stroke: var(--pen-arrow); stroke-width: 4; stroke-dasharray: 14 13; }
+  .path .m { stroke: #fff; stroke-width: 14; stroke-dasharray: 1; }
+  .rover { position: absolute; right: -2%; bottom: 2%; width: 64%; rotate: 4deg; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .path .m { animation: plan 2.2s cubic-bezier(0.45, 0, 0.2, 1) 0.2s both; }
+      .rover { animation: tumble 0.9s cubic-bezier(0.16, 1, 0.3, 1) 2.15s both; }
+    h1 mark { animation: swipe 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
+  }
+  @keyframes plan { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes tumble { from { opacity: 0; rotate: -40deg; translate: -40px -60px; } }
+  @keyframes swipe { from { background-size: 0% 55%; } }
+
+  @media (max-width: 860px) {
+    .lost { grid-template-columns: 1fr; grid-template-rows: auto auto auto; row-gap: 12px; align-content: start; }
+    .scene { grid-column: 1; grid-row: 2; }
+    .copy { grid-column: 1; grid-row: 3; }
+  }
+</style>

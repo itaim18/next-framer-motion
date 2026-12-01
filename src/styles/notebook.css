@@ -25,3 +25,16 @@ a { color: var(--pen); text-underline-offset: 0.2em; text-decoration-thickness: 
 a:focus-visible, .btn:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 4px; }
 img { max-width: 100%; height: auto; display: block; }
 mark { background: none; color: inherit; }
+
+/* hand-drawn buttons (home + 404) */
+.btn {
+  font: 400 1.4rem/1 var(--hand);
+  color: var(--ink);
+  text-decoration: none;
+  padding: 14px 26px;
+  position: relative;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%231b1b18' stroke-width='2.4' stroke-linejoin='round' vector-effect='non-scaling-stroke'%3E%3Cpath vector-effect='non-scaling-stroke' d='M4 6 L196 3 L197 55 L3 57 Z'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M2 9 L193 5 L199 52 L6 55 Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn.hi { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%231b1b18' stroke-width='2.4' stroke-linejoin='round' vector-effect='non-scaling-stroke'%3E%3Cpath vector-effect='non-scaling-stroke' d='M4 6 L196 3 L197 55 L3 57 Z'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M2 9 L193 5 L199 52 L6 55 Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / 100% 100%, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M5 7 L195 4 L196 54 L4 56 Z' fill='%23f6e04b'/%3E%3C/svg%3E") no-repeat center / 100% 100%; }
+.btn:hover { transform: rotate(-1.5deg) translateY(-2px); }

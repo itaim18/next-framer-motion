@@ -1,0 +1,27 @@
+/* Notebook world: shared by the home page and the write-ups. */
+:root {
+  --paper: #cbc7a7;
+  --ink: #1b1b18;
+  --ink-2: #3a3a33;
+  --hi: #f6e04b;
+  --pen: #12524c;
+  --pen-arrow: #1f7a72;
+  --hand: "Kalam", cursive;
+  --marker: "Caveat Brush", "Kalam", cursive;
+  --text: "Figtree", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; overflow-x: clip; scrollbar-color: var(--ink-2) var(--paper); }
+body {
+  margin: 0;
+  background: var(--paper) url(/media/paper.webp) repeat fixed;
+  color: var(--ink);
+  font: 400 1.125rem/1.6 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--hi); color: var(--ink); }
+a { color: var(--pen); text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 4px; }
+img { max-width: 100%; height: auto; display: block; }
+mark { background: none; color: inherit; }

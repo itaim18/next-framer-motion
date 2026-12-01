@@ -1,0 +1,10 @@
+---
+// Kept for the two original write-ups (their MDX calls <DemoVideo source=... />).
+const { source } = Astro.props as { source: string };
+---
+
+<video class="demo" src={source} controls muted playsinline preload="metadata"></video>
+
+<style>
+  .demo { display: block; width: 100%; margin: 12px 0; background: #2a2a26; box-shadow: 0 8px 22px rgb(40 40 20 / 0.22); }
+</style>

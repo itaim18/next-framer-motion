@@ -38,6 +38,7 @@ export const flagship = {
     { label: "Code", href: "https://github.com/itaim18/DANIEL" },
     { label: "Project page", href: "https://itaim18.github.io/seeing-to-drive/" },
     { label: "Model", href: "https://huggingface.co/itaimizlish/daniel-student-depth" },
+    { label: "LinkedIn post", href: "https://www.linkedin.com/posts/itai-mizlish_depthanything-edgeai-computervision-ugcPost-7531285961318592512-25Z9/" },
   ] as Link[],
   scrub: {
     rgb: "/media/park-rgb.webp",
@@ -84,8 +85,10 @@ export const projects: { id: string; title: string; line: string; body: string; 
     photos: [{ src: "/media/clip-doorlock.webp", video: "/media/clip-doorlock.mp4", alt: "The door lock on a garden gate, unlocking as the gate opens" }],
     sketch: "/media/sketch-gate.webp",
     links: [
+      { label: "Write-up", href: "/blog/rpi5-doorlock" },
       { label: "Video", href: "https://youtu.be/YSktRSgZsw4" },
       { label: "Code", href: "https://github.com/itaim18/RPI5-AI-Doorlock" },
+      { label: "LinkedIn post", href: "https://www.linkedin.com/posts/itai-mizlish_%D7%91%D7%A2%D7%99%D7%A6%D7%95%D7%9E%D7%9D-%D7%A9%D7%9C-%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99-%D7%94%D7%AA%D7%95%D7%90%D7%A8-%D7%A9%D7%9C%D7%99-%D7%A4%D7%99%D7%AA%D7%97%D7%AA%D7%99-%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98-ugcPost-7300874773138403329-KwM4/" },
     ],
   },
   {
@@ -96,7 +99,11 @@ export const projects: { id: string; title: string; line: string; body: string; 
       "An ultrasonic sensor wakes a YOLOv8 model on the IMX500 camera whenever the door opens, and the inventory streams live to a React page over Socket.IO.",
     photos: [{ src: "/media/clip-fridge.webp", video: "/media/clip-fridge.mp4", alt: "Live detection of a bottle taken out of the fridge" }],
     sketch: "/media/sketch-fridge.webp",
-    links: [{ label: "Code", href: "https://github.com/itaim18/PI-AI-fridge" }],
+    links: [
+      { label: "Write-up", href: "/blog/rpi5-fridge" },
+      { label: "Code", href: "https://github.com/itaim18/PI-AI-fridge" },
+      { label: "LinkedIn post", href: "https://www.linkedin.com/posts/itai-mizlish_%D7%90%D7%99%D7%9A-%D7%A0%D7%95%D7%9C%D7%93-%D7%94%D7%9E%D7%A7%D7%A8%D7%A8-%D7%94%D7%97%D7%9B%D7%9D-%D7%A9%D7%9C%D7%99-%D7%9E%D7%94%D7%A8%D7%92%D7%A2-%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%9F-ugcPost-7305559144248311809-LJ-B/" },
+    ],
   },
 ];
 
@@ -147,6 +154,7 @@ export const talks = [
     when: "2026",
     line: "Agents, 3D Gaussian splatting and world models for building robot training worlds.",
     href: "https://youtu.be/q1AbvlfewmQ",
+    post: "https://www.linkedin.com/posts/itai-mizlish_physicalai-robotics-sim2real-share-7517505687397150720-iZ1u/",
   },
   {
     title: "Seeing to Drive on a Single Board",

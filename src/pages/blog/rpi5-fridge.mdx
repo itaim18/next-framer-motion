@@ -1,9 +1,12 @@
 ---
+layout: ../../layouts/Post.astro
 title: "RPI5-Fridge Inventory Management with AI Product Recognition 🍽️🤖"
 abstract: "Build a smart fridge inventory system using the Raspberry Pi 5, an AI camera, and an ultrasonic sensor to monitor your fridge contents in real time. Integrated with Flask, SocketIO, and a React dashboard, keep track of what’s inside and what needs restocking."
 publishedOn: "2025-03-11T12:00:00-0400"
 image: "/assets/rpi5-door-lock.png"
 ---
+
+import DemoVideo from "../../components/DemoVideo.astro";
 
 In this post, we detail our journey of building a smart fridge inventory management system powered by the **Raspberry Pi 5** and an **AI camera**. Using an **ultrasonic sensor** mounted on the fridge side, our system determines when to start product detection and when to send updates. With our custom-trained YOLOv8n model (exported via Roboflow to IMX500 format), the camera recognizes key products—cheese, coke, eggs, ketchup, milk, pittas, and schnitzels—and categorizes them based on their location in the frame. The resulting "IN" and "OUT" lists are transmitted in real time through a Flask server with SocketIO to a React dashboard, helping you know what’s stocked and what needs restocking.
 

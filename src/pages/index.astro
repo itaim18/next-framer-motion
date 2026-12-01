@@ -118,6 +118,7 @@ const nav = [
               </a>
               <span class="t-where">{t.where}, {t.when}</span>
               <span class="t-line">{t.line}</span>
+              {t.post && <a class="t-post" href={t.post}>LinkedIn post</a>}
             </li>
           ))}
         </ul>
@@ -208,35 +209,6 @@ const nav = [
   ["work", "talks", "experience", "contact"].forEach((id) => spy.observe(document.getElementById(id)!));
 </script>
 
-<style is:global>
-  :root {
-    --paper: #cbc7a7;
-    --ink: #1b1b18;
-    --ink-2: #3a3a33;
-    --hi: #f6e04b;
-    --pen: #12524c;
-    --pen-arrow: #1f7a72;
-    --hand: "Kalam", cursive;
-    --marker: "Caveat Brush", "Kalam", cursive;
-    --text: "Figtree", system-ui, sans-serif;
-    color-scheme: light;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 90px; overflow-x: clip; scrollbar-color: var(--ink-2) var(--paper); }
-  body {
-    margin: 0;
-    background: var(--paper) url(/media/paper.webp) repeat fixed;
-    color: var(--ink);
-    font: 400 1.125rem/1.6 var(--text);
-    -webkit-font-smoothing: antialiased;
-  }
-  ::selection { background: var(--hi); color: var(--ink); }
-  a { color: var(--pen); text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
-  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 4px; }
-  img { max-width: 100%; height: auto; display: block; }
-  mark { background: none; color: inherit; }
-</style>
-
 <style>
   .nb { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); }
 
@@ -300,15 +272,15 @@ const nav = [
   .btn:hover { transform: rotate(-1.5deg) translateY(-2px); }
 
   .sketch { position: relative; aspect-ratio: 1200 / 520; max-width: 1200px; margin: 4px auto 0; }
-  .rover { position: absolute; left: 29%; top: 2%; width: 42%; mix-blend-mode: multiply; }
+  .rover { position: absolute; left: 29%; top: 2%; width: 42%; }
   .snap {
     position: absolute; right: 1%; top: 30%; width: 17%; margin: 0;
     background: #f4f2ea; padding: 8px 8px 26px; rotate: 4deg;
     box-shadow: 0 6px 16px rgb(40 40 20 / 0.25);
   }
   .snap::before, .taped::before, .photo::before, .me::before {
-    content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 26px; translate: -50% 0; rotate: -3deg;
-    background: rgb(240 232 190 / 0.75); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+    content: ""; position: absolute; top: -14px; left: 50%; width: 96px; height: 26px; translate: -50% 0; rotate: -3deg;
+    background: url(/media/tape.webp) center / 100% 100% no-repeat;
   }
   .arrows { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .arrows path { fill: none; stroke: var(--pen-arrow); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -349,6 +321,7 @@ const nav = [
   .build.flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
   .build.flip .photos { order: 2; }
   .build.flip .photo { rotate: 1.4deg; }
+  .build.flip .photo::before, .snap::before { rotate: 4deg; scale: -1 1; }
   .photo { position: relative; margin: 0; background: #f4f2ea; padding: 10px; rotate: -1.4deg; box-shadow: 0 8px 22px rgb(40 40 20 / 0.22); }
   .photo img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
   .build p { margin: 0 0 12px; max-width: 58ch; }
@@ -361,6 +334,7 @@ const nav = [
   .t-title { font: 400 clamp(1.5rem, 2.6vw, 2rem)/1.15 var(--marker); }
   .t-where { font: 400 1.15rem/1.3 var(--hand); color: var(--ink-2); margin-left: 40px; }
   .t-line { margin-left: 40px; }
+  .talks .t-post { margin-left: 40px; font: 700 1.1rem/1.3 var(--hand); color: var(--pen); text-decoration: underline; justify-self: start; }
 
   .exp ol { list-style: none; padding: 0; margin: 0; max-width: 900px; }
   .exp li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid rgb(27 27 24 / 0.25); }
@@ -384,18 +358,17 @@ const nav = [
 
   .flag-media { display: grid; gap: 8px; }
   .brain { margin: 0; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); align-items: center; gap: 12px; }
-  .brain img { mix-blend-mode: multiply; }
   .brain figcaption { font: 400 1.25rem/1.35 var(--hand); color: var(--ink-2); rotate: -2deg; }
 
   .photos { position: relative; }
   .photos.pair { padding-bottom: 18%; }
   .photos.pair .photo:nth-child(2) { position: absolute; right: -4%; bottom: 0; width: 58%; rotate: 3deg; z-index: 1; }
   .build-text { display: grid; }
-  .doodle { width: auto; max-width: min(62%, 300px); max-height: 250px; justify-self: end; margin-top: -8px; mix-blend-mode: multiply; rotate: -2deg; }
+  .doodle { width: auto; max-width: min(62%, 300px); max-height: 250px; justify-self: end; margin-top: -8px; rotate: -2deg; }
   .build.flip .doodle { justify-self: start; rotate: 2deg; }
 
   .say { position: relative; }
-  .plane { position: absolute; width: clamp(140px, 18vw, 230px); top: -40px; left: clamp(190px, 24vw, 330px); mix-blend-mode: multiply; pointer-events: none; }
+  .plane { position: absolute; width: clamp(140px, 18vw, 230px); top: -40px; left: clamp(190px, 24vw, 330px); pointer-events: none; }
   .reach { margin: 8px 0 18px; }
   .btn.wa { display: inline-flex; align-items: center; gap: 10px; }
   .btn.wa svg { width: 26px; height: 26px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }

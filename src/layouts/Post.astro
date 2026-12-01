@@ -1,10 +1,18 @@
 ---
 import Base from "./Base.astro";
 const { frontmatter } = Astro.props;
+const slug = Astro.url.pathname.replace(/\/$/, "").split("/").pop();
 const date = new Date(frontmatter.publishedOn).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 ---
 
-<Base themeColor="#cbc7a7" title={`${frontmatter.title} · Itai Mizlish`} description={frontmatter.abstract}>
+<Base
+  themeColor="#cbc7a7"
+  title={`${frontmatter.title} · Itai Mizlish`}
+  shareTitle={`${frontmatter.title} · Itai Mizlish`}
+  description={frontmatter.abstract}
+  image={`/og/${slug}.jpg`}
+  imageAlt={`Ink sketch and title card for: ${frontmatter.title}`}
+>
   <main class="post">
     <a class="back" href="/#work">← Itai Mizlish</a>
     <h1>{frontmatter.title}</h1>

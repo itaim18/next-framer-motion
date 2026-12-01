@@ -1,0 +1,9 @@
+@font-face { font-family: "Caveat Brush"; src: url(file:///home/itaim/itaimiz.com/public/fonts/caveat-brush-400-latin.woff2) format("woff2"); }
+@font-face { font-family: "Kalam"; font-weight: 400; src: url(file:///home/itaim/itaimiz.com/public/fonts/kalam-400-latin.woff2) format("woff2"); }
+@font-face { font-family: "Kalam"; font-weight: 700; src: url(file:///home/itaim/itaimiz.com/public/fonts/kalam-700-latin.woff2) format("woff2"); }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { background: #cbc7a7 url(file:///home/itaim/itaimiz.com/public/media/paper.webp); color: #1b1b18; position: relative; font-family: Kalam, cursive; }
+.mark { padding: 0 .16em; margin: 0 -.05em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M4 11 C 40 5, 92 9, 150 4 S 194 7, 197 10 L 199 29 C 160 35, 112 30, 62 35 S 10 32, 1 31 Z' fill='%23f6e04b'/%3E%3C/svg%3E") no-repeat 0 62% / 100% 82%; }
+.site { position: absolute; left: 64px; bottom: 44px; font: 700 30px/1 Kalam; border-bottom: 3px solid #1b1b18; padding-bottom: 4px; }
+.tape { position: absolute; width: 150px; height: 40px; background: url(file:///home/itaim/itaimiz.com/public/media/tape.webp) center/100% 100% no-repeat; }

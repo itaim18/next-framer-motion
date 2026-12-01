@@ -1,0 +1,35 @@
+{
+  "framework": "astro",
+  "redirects": [
+    {
+      "source": "/blog/rpi5-doorlock",
+      "destination": "/#doorlock",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rpi5-fridge",
+      "destination": "/#fridge",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug*",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/depth",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
+}

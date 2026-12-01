@@ -163,3 +163,8 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+# astro
+.astro/
+# impeccable source art (large; provenance lives in .impeccable/provenance)
+.impeccable/plates/
+.impeccable/build/

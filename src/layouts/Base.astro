@@ -1,0 +1,33 @@
+---
+import "../styles/fonts.css";
+import { person } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  themeColor: string;
+}
+const {
+  title = `${person.name}: ${person.title}`,
+  description = `${person.tagline} Real-time depth, robot navigation and edge AI on Raspberry Pi, Hailo and Jetson.`,
+  themeColor,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={themeColor} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

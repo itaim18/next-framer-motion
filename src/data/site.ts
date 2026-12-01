@@ -69,7 +69,7 @@ export const projects: { id: string; title: string; line: string; body: string; 
     line: "Two drone flights, rebuilt as splats, meshes and point clouds.",
     body:
       "360° footage from a DJI Avata 360 over a eucalyptus park and a parking garage, reconstructed and explorable in the browser along the flight path.",
-    photos: [{ src: "/media/avata360.webp", alt: "Gaussian-splat reconstruction of a park and parking lot" }],
+    photos: [{ src: "/media/clip-avata.webp", video: "/media/clip-avata.mp4", alt: "Flying through the Gaussian-splat reconstruction of the eucalyptus park" }],
     sketch: "/media/sketch-drone.webp",
     links: [
       { label: "Open the viewer", href: "https://itaim18.github.io/avata360-viewer/" },
